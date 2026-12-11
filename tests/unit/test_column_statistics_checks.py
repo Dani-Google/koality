@@ -69,6 +69,7 @@ def test_invalid_configuration(check: dict[str, Any], message: str) -> None:
         (lambda: DuplicateCheck("", None, "orders", check_columns=["a"]), "at least 2"),
         # A boolean isn't 1 or 0, as in the config
         (lambda: QuantileCheck("", None, "orders", "x", quantile=True), "quantile must be a number"),
+        (lambda: QuantileCheck("", None, "orders", "x", quantile=Decimal("NaN")), "quantile must be a number"),
         (lambda: RangeRatioCheck("", None, "orders", "x", min_value=False), "not booleans"),
         (lambda: RangeRatioCheck("", None, "orders", "x", max_value=True), "not booleans"),
         # DuckDB orders NaN above every number: only NaN is >= NaN, and every value <= NaN
