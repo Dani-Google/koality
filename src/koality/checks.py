@@ -2029,7 +2029,7 @@ class QuantileCheck(ColumnTransformationCheck):
         **options: Unpack[CheckOptions],
     ) -> None:
         """Initialize the quantile check."""
-        if isinstance(quantile, bool) or not isinstance(quantile, Real | Decimal) or not 0 <= quantile <= 1:
+        if isinstance(quantile, bool) or not isinstance(quantile, Real | Decimal) or _is_nan(quantile) or not 0 <= quantile <= 1:
             msg = f"quantile must be a number between 0 and 1, not {quantile!r}"
             raise KoalityError(msg)
         self.quantile = float(quantile)
